@@ -52,19 +52,20 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                           prose-pre:bg-gray-900 prose-pre:text-gray-100">
               <ReactMarkdown
                 components={{
-                  code({ node, inline, className, children, ...props }) {
+                  code(props) {
+                    const { node, inline, className, children, ...rest } = props as any
                     const match = /language-(\w+)/.exec(className || '')
                     return !inline && match ? (
                       <SyntaxHighlighter
                         style={vscDarkPlus}
                         language={match[1]}
                         PreTag="div"
-                        {...props}
+                        {...rest}
                       >
                         {String(children).replace(/\n$/, '')}
                       </SyntaxHighlighter>
                     ) : (
-                      <code className={className} {...props}>
+                      <code className={className} {...rest}>
                         {children}
                       </code>
                     )
